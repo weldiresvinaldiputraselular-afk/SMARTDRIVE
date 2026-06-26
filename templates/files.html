@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Daftar File - SMARTDRIVE{% endblock %}
+
+{% block content %}
+<div class="files-container">
+    <!-- Header -->
+    <div class="files-header">
+        <div class="files-header-left">
+            <h1><i class="fas fa-folder"></i> Daftar File</h1>
+            <span class="files-total">{{ files|length }} file</span>
+        </div>
+        <a href="{{ url_for('upload') }}" class="btn-upload-new">
+            <i class="fas fa-plus-circle"></i>
+            <span>Upload Baru</span>
+        </a>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="files-toolbar">
+        <div class="search-wrapper">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchFiles" placeholder="Cari file..." aria-label="Cari file">
+        </div>
+        <div class="filter-wrapper">
+            <select id="filterType" aria-label="Filter berdasarkan tipe">
+                <option value="all">Semua Tipe</option>
+                <option value="image">🖼️ Gambar</option>
+                <option value="video">🎬 Video</option>
+                <option value="audio">🎵 Audio</option>
+                <option value="text">📄 Teks</option>
+                <option value="other">📦 Lainnya</option>
+            </select>
+            <select id="filterMethod" aria-label="Filter berdasarkan metode">
+                <option value="all">Semua Metode</option>
+                <option value="lzma">📄 LZMA</option>
+                <option value="jpeg">🖼️ JPEG</option>
+                <option value="png">🖼️ PNG</option>
+                <option value="zip">📦 ZIP</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- File Table -->
+    {% if files %}
+        <div class="file-list-full">
+            <table class="file-table">
+                <thead>
+                    <tr>
+                        <th>Nama File</th>
+                        <th>Ukuran Asli</th>
+                        <th>Ukuran Kompresi</th>
+                        <th>Rasio</th>
+                        <th>Metode</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="filesTableBody">
+                    {% for file in files %}
+                        {# Cek apakah user adalah pemilik #}
+                        {% set is_owner = file[1] == session.user_id %}
+                        
+                        {# Cek permission dari shares #}
+                        {% set user_permission = 'write' if is_owner else 'none' %}
+                        {% set shares_data = file[13] if file[13] else '' %}
+                        
+                        {% if shares_data %}
+                            {% for share in shares_data.split(',') %}
+                                {% set parts = share.split(':') %}
+                                {% if parts|length == 2 %}
+                                    {% set shared_user_id = parts[0]|int %}
+                                    {% set shared_permission = parts[1] %}
+                                    {% if shared_user_id == session.user_id %}
+                                        {% set user_permission = shared_permission %}
+                                    {% endif %}
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+                        
+                        <tr class="file-row" 
+                            data-type="{{ file[9] }}" 
+                            data-method="{{ file[7] }}"
+                            data-name="{{ file[2]|lower }}">
+                            <td>
+                                <div class="file-cell-name">
+                                    <div class="file-cell-icon">
+                                        <i class="fas fa-{% if file[9] == 'image' %}image{% elif file[9] == 'video' %}video{% elif file[9] == 'audio' %}music{% elif file[9] == 'text' %}file-alt{% else %}file{% endif %}"></i>
+                                    </div>
+                                    <span title="{{ file[2] }}">{{ file[2] }}</span>
+                                    {% if is_owner %}
+                                        <span class="badge-write">Owner</span>
+                                    {% elif user_permission == 'write' %}
+                                        <span class="badge-write">Write</span>
+                                    {% elif user_permission == 'read' %}
+                                        <span class="badge-read">Read</span>
+                                    {% endif %}
+                                </div>
+                            </td>
+                            <td>
+                                <span class="file-cell-size">
+                                    {% if file[3] and file[3] > 0 %}
+                                        {{ file[3]|format_size }}
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="file-cell-compressed">
+                                    {% if file[4] and file[4] > 0 %}
+                                        {{ file[4]|format_size }}
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge {% if file[5] > 50 %}badge-success{% elif file[5] > 30 %}badge-warning{% else %}badge-danger{% endif %}">
+                                    {{ "%.1f"|format(file[5]|default(0)) }}%
+                                </span>
+                            </td>
+                            <td>
+                                <span class="method-badge method-{{ file[7]|lower }}">
+                                    {{ file[7]|upper|default('AUTO') }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="table-actions">
+                                    <!-- DOWNLOAD: Semua bisa -->
+                                    <a href="{{ url_for('download', file_id=file[0]) }}" class="btn-action-sm" title="Download" aria-label="Download file">
+                                        <i class="fas fa-download"></i>
+                                    </a>
+                                    
+                                    <!-- SHARE: Hanya Write -->
+                                    {% if user_permission == 'write' %}
+                                        <a href="{{ url_for('share_file', file_id=file[0]) }}" class="btn-action-sm" title="Share" aria-label="Share file">
+                                            <i class="fas fa-share-alt"></i>
+                                        </a>
+                                    {% endif %}
+                                    
+                                    <!-- DELETE: Hanya Pemilik Asli -->
+                                    {% if is_owner %}
+                                        <a href="{{ url_for('delete_file', file_id=file[0]) }}" class="btn-action-sm danger" title="Hapus" aria-label="Hapus file" onclick="return confirm('Apakah Anda yakin ingin menghapus file ini?')">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state-large">
+            <i class="fas fa-folder-open"></i>
+            <h2>Belum Ada File</h2>
+            <p>Mulai dengan mengupload file pertama Anda.</p>
+            <a href="{{ url_for('upload') }}" class="btn-upload-first" title="Upload file pertama">
+                <i class="fas fa-upload"></i> Upload File
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Search & Filter JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchFiles');
+    const filterType = document.getElementById('filterType');
+    const filterMethod = document.getElementById('filterMethod');
+    const rows = document.querySelectorAll('.file-row');
+
+    function filterFiles() {
+        const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : '';
+        const typeFilter = filterType ? filterType.value : 'all';
+        const methodFilter = filterMethod ? filterMethod.value : 'all';
+
+        rows.forEach(row => {
+            const name = row.dataset.name || '';
+            const type = row.dataset.type || '';
+            const method = row.dataset.method || '';
+
+            let show = true;
+
+            if (searchTerm && !name.includes(searchTerm)) {
+                show = false;
+            }
+
+            if (typeFilter !== 'all' && type !== typeFilter) {
+                show = false;
+            }
+
+            if (methodFilter !== 'all' && method !== methodFilter) {
+                show = false;
+            }
+
+            row.style.display = show ? '' : 'none';
+        });
+    }
+
+    if (searchInput) searchInput.addEventListener('input', filterFiles);
+    if (filterType) filterType.addEventListener('change', filterFiles);
+    if (filterMethod) filterMethod.addEventListener('change', filterFiles);
+});
+</script>
+{% endblock %}

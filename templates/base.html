@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMARTDRIVE - {% block title %}Sistem Manajemen File{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Premium -->
+    <nav class="navbar-premium">
+        <div class="nav-container-premium">
+            <div class="nav-brand-premium">
+                <div class="brand-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <span class="brand-name">SMART<span>DRIVE</span></span>
+            </div>
+            
+            <ul class="nav-menu-premium" role="menubar">
+                {% if session.user_id %}
+                    <li role="none"><a href="{{ url_for('dashboard') }}" role="menuitem"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                    <li role="none"><a href="{{ url_for('upload') }}" role="menuitem"><i class="fas fa-upload"></i> Upload</a></li>
+                    <li role="none"><a href="{{ url_for('files') }}" role="menuitem"><i class="fas fa-folder"></i> Files</a></li>
+                    <li class="nav-user-premium" role="none">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <span>{{ session.username }}</span>
+                    </li>
+                    <li role="none"><a href="{{ url_for('logout') }}" class="btn-logout-premium" role="menuitem"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                {% else %}
+                    <li role="none"><a href="{{ url_for('login') }}" role="menuitem">Login</a></li>
+                    <li role="none"><a href="{{ url_for('register') }}" role="menuitem" class="btn-nav-primary">Daftar</a></li>
+                {% endif %}
+            </ul>
+            
+            <div class="nav-toggle-premium" aria-label="Toggle navigation" role="button" tabindex="0">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages Premium -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container-premium" role="alert">
+                {% for category, message in messages %}
+                    <div class="flash-message-premium flash-{{ category }}">
+                        <div class="flash-icon">
+                            <i class="fas fa-{% if category == 'success' %}check-circle{% elif category == 'danger' %}exclamation-circle{% elif category == 'warning' %}warning{% else %}info-circle{% endif %}"></i>
+                        </div>
+                        <span class="flash-text">{{ message }}</span>
+                        <span class="flash-close-premium" role="button" tabindex="0" aria-label="Close message">&times;</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer Premium -->
+    <footer class="footer-premium">
+        <div class="footer-content-premium">
+            <div class="footer-brand">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>SMARTDRIVE</span>
+                <p class="footer-tagline">Sistem Manajemen File Cerdas</p>
+            </div>
+            <div class="footer-links-premium">
+                <a href="#" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="#" title="Twitter" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 SMARTDRIVE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

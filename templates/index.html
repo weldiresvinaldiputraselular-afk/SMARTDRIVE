@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}SMARTDRIVE - Sistem Manajemen File Cerdas{% endblock %}
+
+{% block content %}
+<div class="hero-premium">
+    <!-- Background Effects -->
+    <div class="hero-bg">
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+        <div class="bg-circle circle-3"></div>
+        <div class="bg-grid"></div>
+    </div>
+
+    <div class="hero-content-premium">
+        <div class="hero-left">
+            <div class="hero-badge">
+                <i class="fas fa-rocket"></i>
+                <span>Next-Gen File Management</span>
+            </div>
+            
+            <h1 class="hero-title">
+                <span class="gradient-text">SMARTDRIVE</span>
+                <br>
+                <span class="hero-subtitle-text">Kompresi Cerdas untuk Masa Depan</span>
+            </h1>
+            
+            <p class="hero-description-premium">
+                Kelola, kompres, dan bagikan file Anda dengan kecerdasan buatan. 
+                Hemat ruang penyimpanan hingga <strong class="highlight">70%</strong> 
+                dengan teknologi kompresi adaptif terbaru.
+            </p>
+
+            <div class="hero-stats-mini">
+                <div class="stat-mini">
+                    <span class="stat-number-mini">500MB+</span>
+                    <span class="stat-label-mini">Maksimal Upload</span>
+                </div>
+                <div class="stat-mini-divider"></div>
+                <div class="stat-mini">
+                    <span class="stat-number-mini">70%</span>
+                    <span class="stat-label-mini">Penghematan</span>
+                </div>
+                <div class="stat-mini-divider"></div>
+                <div class="stat-mini">
+                    <span class="stat-number-mini">3</span>
+                    <span class="stat-label-mini">Metode Kompresi</span>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <a href="{{ url_for('register') }}" class="btn-primary-premium">
+                    <span>Mulai Sekarang</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="{{ url_for('login') }}" class="btn-secondary-premium">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="hero-illustration">
+                <div class="floating-icon icon-1">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <div class="floating-icon icon-2">
+                    <i class="fas fa-compress-alt"></i>
+                </div>
+                <div class="floating-icon icon-3">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="floating-icon icon-4">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="hero-illustration-main">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Premium -->
+<section class="features-premium">
+    <div class="section-header-premium">
+        <span class="section-tag">Fitur</span>
+        <h2>Fitur Unggulan</h2>
+        <p>Teknologi canggih untuk kebutuhan manajemen file Anda</p>
+    </div>
+
+    <div class="features-grid-premium">
+        <div class="feature-card-premium">
+            <div class="feature-icon-premium">
+                <i class="fas fa-compress-alt"></i>
+            </div>
+            <h3>3 Metode Kompresi</h3>
+            <p>LZMA, JPEG, dan PNG dengan optimasi cerdas sesuai jenis file</p>
+            <div class="feature-tag">Lossless & Lossy</div>
+        </div>
+
+        <div class="feature-card-premium">
+            <div class="feature-icon-premium">
+                <i class="fas fa-share-alt"></i>
+            </div>
+            <h3>Berbagi File</h3>
+            <p>Bagikan dengan hak akses Read, Write, atau Owner secara real-time</p>
+            <div class="feature-tag">Kolaborasi</div>
+        </div>
+
+        <div class="feature-card-premium">
+            <div class="feature-icon-premium">
+                <i class="fas fa-chart-pie"></i>
+            </div>
+            <h3>Analisis Real-time</h3>
+            <p>Pantau rasio kompresi, penghematan, dan statistik lengkap</p>
+            <div class="feature-tag">Insight</div>
+        </div>
+
+        <div class="feature-card-premium">
+            <div class="feature-icon-premium">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3>Mobile Friendly</h3>
+            <p>Dioptimalkan untuk semua perangkat dengan responsif sempurna</p>
+            <div class="feature-tag">Responsive</div>
+        </div>
+
+        <div class="feature-card-premium">
+            <div class="feature-icon-premium">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h3>Keamanan Terjamin</h3>
+            <p>Autentikasi aman dengan enkripsi password dan session</p>
+            <div class="feature-tag">Secure</div>
+        </div>
+
+        <div class="feature-card-premium">
+            <div class="feature-icon-premium">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <h3>Kecepatan Tinggi</h3>
+            <p>Proses kompresi dan dekompresi yang cepat dan efisien</p>
+            <div class="feature-tag">Performance</div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Showcase -->
+<section class="stats-showcase">
+    <div class="stats-showcase-inner">
+        <div class="stat-showcase-item">
+            <div class="stat-showcase-number" data-count="70">0</div>
+            <div class="stat-showcase-label">Rata-rata Penghematan</div>
+            <div class="stat-showcase-sub">%</div>
+        </div>
+        <div class="stat-showcase-item">
+            <div class="stat-showcase-number" data-count="1000">0</div>
+            <div class="stat-showcase-label">File Terkompresi</div>
+            <div class="stat-showcase-sub">+ files</div>
+        </div>
+        <div class="stat-showcase-item">
+            <div class="stat-showcase-number" data-count="500">0</div>
+            <div class="stat-showcase-label">Pengguna Aktif</div>
+            <div class="stat-showcase-sub">+ users</div>
+        </div>
+        <div class="stat-showcase-item">
+            <div class="stat-showcase-number" data-count="99">0</div>
+            <div class="stat-showcase-label">Uptime</div>
+            <div class="stat-showcase-sub">%</div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="cta-content">
+        <h2>Siap Menghemat Penyimpanan?</h2>
+        <p>Mulai gunakan SMARTDRIVE sekarang dan rasakan kemudahan manajemen file</p>
+        <a href="{{ url_for('register') }}" class="btn-cta">
+            <span>Daftar Gratis</span>
+            <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+{% endblock %}

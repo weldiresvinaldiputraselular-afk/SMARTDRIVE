@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}Upload File - SMARTDRIVE{% endblock %}
+
+{% block content %}
+<div class="upload-container">
+    <div class="upload-header">
+        <h1><i class="fas fa-upload"></i> Upload File</h1>
+        <p>Pilih file dan metode kompresi untuk mengoptimalkan penyimpanan.</p>
+    </div>
+
+    <div class="upload-card">
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+            <div class="drop-zone" id="dropZone">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h3>Drag & Drop file di sini</h3>
+                <p>atau klik untuk memilih file</p>
+                <input type="file" name="file" id="fileInput" required aria-label="Pilih file untuk diupload">
+            </div>
+
+            <div class="file-preview" id="filePreview">
+                <div class="file-info-preview">
+                    <i class="fas fa-file"></i>
+                    <span id="fileName">file.txt</span>
+                    <span class="file-size" id="fileSize">0 KB</span>
+                    <button type="button" class="btn-remove-file" id="removeFile" aria-label="Hapus file">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="compression_method">
+                    <i class="fas fa-compress"></i> Metode Kompresi
+                </label>
+                <select name="compression_method" id="compression_method" aria-label="Pilih metode kompresi">
+                    <option value="auto">🔮 Auto (Rekomendasi)</option>
+                    <option value="lzma">📄 LZMA (Teks)</option>
+                    <option value="jpeg">🖼️ JPEG (Gambar)</option>
+                    <option value="png">🖼️ PNG (Gambar Transparan)</option>
+                    <option value="zip">📦 ZIP (Semua File)</option>
+                </select>
+            </div>
+
+            <div class="compression-info">
+                <h4><i class="fas fa-info-circle"></i> Info Metode</h4>
+                <div id="methodInfo" class="method-info">
+                    <p>Auto akan memilih metode terbaik berdasarkan jenis file.</p>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-upload" id="uploadBtn">
+                <i class="fas fa-upload"></i> Upload & Kompresi
+            </button>
+        </form>
+    </div>
+
+    <div class="upload-tips">
+        <h3><i class="fas fa-lightbulb"></i> Tips</h3>
+        <ul>
+            <li>📄 File teks (TXT, CSV, JSON) paling efektif dengan LZMA</li>
+            <li>🖼️ Gambar JPEG akan dikompres dengan kualitas 85%</li>
+            <li>📦 ZIP cocok untuk file biner dan arsip</li>
+            <li>⚡ Ukuran file maksimal 500MB</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const filePreview = document.getElementById('filePreview');
+    const fileName = document.getElementById('fileName');
+    const fileSize = document.getElementById('fileSize');
+    const removeFile = document.getElementById('removeFile');
+    const methodSelect = document.getElementById('compression_method');
+    const methodInfo = document.getElementById('methodInfo');
+
+    filePreview.style.display = 'none';
+
+    const methodInfoMap = {
+        'auto': 'Auto akan memilih metode terbaik berdasarkan jenis file untuk hasil optimal.',
+        'lzma': 'LZMA adalah algoritma kompresi lossless dengan rasio tinggi, ideal untuk file teks.',
+        'jpeg': 'Kompresi JPEG menggunakan metode lossy dengan kualitas 85%, cocok untuk foto.',
+        'png': 'Kompresi PNG lossless dengan optimasi, ideal untuk gambar dengan transparansi.',
+        'zip': 'Kompresi ZIP menggunakan algoritma DEFLATE, cocok untuk semua jenis file.'
+    };
+
+    methodSelect.addEventListener('change', function() {
+        methodInfo.innerHTML = `<p>${methodInfoMap[this.value]}</p>`;
+    });
+
+    dropZone.addEventListener('click', function(e) {
+        if (e.target === this || e.target.closest('.drop-zone')) {
+            fileInput.click();
+        }
+    });
+
+    dropZone.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        this.style.borderColor = '#6C63FF';
+        this.style.background = 'rgba(108, 99, 255, 0.05)';
+    });
+
+    dropZone.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        this.style.borderColor = '#ddd';
+        this.style.background = 'transparent';
+    });
+
+    dropZone.addEventListener('drop', function(e) {
+        e.preventDefault();
+        this.style.borderColor = '#ddd';
+        this.style.background = 'transparent';
+        
+        if (e.dataTransfer.files.length) {
+            fileInput.files = e.dataTransfer.files;
+            updateFilePreview(e.dataTransfer.files[0]);
+        }
+    });
+
+    fileInput.addEventListener('change', function() {
+        if (this.files.length) {
+            updateFilePreview(this.files[0]);
+        }
+    });
+
+    function updateFilePreview(file) {
+        fileName.textContent = file.name;
+        fileSize.textContent = formatFileSize(file.size);
+        filePreview.style.display = 'block';
+        dropZone.style.display = 'none';
+    }
+
+    removeFile.addEventListener('click', function(e) {
+        e.stopPropagation();
+        fileInput.value = '';
+        filePreview.style.display = 'none';
+        dropZone.style.display = 'flex';
+    });
+
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 B';
+        const k = 1024;
+        const sizes = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+});
+</script>
+{% endblock %}
